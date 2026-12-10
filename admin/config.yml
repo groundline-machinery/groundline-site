@@ -64,7 +64,7 @@ collections:
         fields:
           - { name: image, label: Photo, widget: image }
       - { name: description, label: Description, widget: markdown, hint: "Condition, undercarriage, what comes with it." }
-      - { name: date, label: Date added, widget: date, format: YYYY-MM-DD, hint: "Today's date. Newest items show first.", required: true }
+      - { name: date, label: Date added, widget: datetime, date_format: "YYYY-MM-DD", default: "{{now}}", hint: "Filled in for you. Newest items show first.", required: true }
 
   - name: attachments
     label: Attachments
@@ -106,7 +106,7 @@ collections:
         fields:
           - { name: image, label: Photo, widget: image }
       - { name: description, label: Description, widget: markdown }
-      - { name: date, label: Date added, widget: date, format: YYYY-MM-DD, required: true }
+      - { name: date, label: Date added, widget: datetime, date_format: "YYYY-MM-DD", default: "{{now}}", required: true }
 
   - name: pages
     label: Pages

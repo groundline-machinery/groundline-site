@@ -1,0 +1,128 @@
+# Decap CMS configuration for groundlinemachinery.com
+# Docs: https://decapcms.org/docs/
+backend:
+  name: github
+  repo: groundline-machinery/groundline-site
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+  squash_merges: true
+
+# Drafts and edits stay on a branch (free). Only "Publish" goes live (one deploy).
+publish_mode: editorial_workflow
+
+media_folder: "images"
+public_folder: "/images"
+
+site_url: https://groundlinemachinery.com
+display_url: https://groundlinemachinery.com
+locale: en
+
+collections:
+  - name: equipment
+    label: Equipment
+    label_singular: Machine
+    description: "Machines for the Equipment Inventory page."
+    folder: "content/equipment"
+    create: true
+    delete: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} — {{status}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string, hint: "e.g. 2019 CAT 320 Excavator", required: true }
+      - name: category
+        label: Category
+        widget: select
+        options: [Dump Truck, Bulldozer, Grader, Wheel Loader, Excavator, Telehandler, Other]
+      - { name: make, label: Make, widget: string, hint: "CAT, Komatsu, Volvo, JCB…" }
+      - { name: model, label: Model, widget: string }
+      - { name: year, label: Year, widget: number, value_type: int, min: 1950, max: 2030 }
+      - { name: hours, label: Hours, widget: number, value_type: int, min: 0, required: false }
+      - name: condition
+        label: Condition
+        widget: select
+        options: [Excellent, Good, Fair, Needs work]
+        default: Good
+      - { name: price, label: Price, widget: string, hint: "e.g. $118,000 — or write Call for price" }
+      - { name: location, label: Location, widget: string, hint: "e.g. Houston, TX" }
+      - name: status
+        label: Status
+        widget: select
+        options: [Available, Reserved, Sold]
+        default: Available
+        hint: "Sold machines disappear from the site."
+      - name: photos
+        label: Photos
+        label_singular: Photo
+        widget: list
+        summary: "{{fields.image}}"
+        hint: "The first photo is the main one on the card."
+        fields:
+          - { name: image, label: Photo, widget: image }
+      - { name: description, label: Description, widget: markdown, hint: "Condition, undercarriage, what comes with it." }
+      - { name: date, label: Date added, widget: date, format: YYYY-MM-DD, hint: "Today's date. Newest items show first.", required: true }
+
+  - name: attachments
+    label: Attachments
+    label_singular: Attachment
+    description: "Buckets, thumbs, hammers, blades for the Attachments page."
+    folder: "content/attachments"
+    create: true
+    delete: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} — {{status}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string, hint: "e.g. 4 in 1 Bucket for JCB Telehandler", required: true }
+      - name: type
+        label: Type
+        widget: select
+        options: [Bucket, Thumb, Hammer, Blade, Other]
+      - { name: fits, label: Fits which machine, widget: string, hint: "e.g. JCB 525-60, CAT 320" }
+      - name: condition
+        label: Condition
+        widget: select
+        options: [Excellent, Good, Fair, Needs work]
+        default: Good
+      - { name: price, label: Price, widget: string, hint: "e.g. $4,200 — or write Call for price" }
+      - { name: location, label: Location, widget: string }
+      - name: status
+        label: Status
+        widget: select
+        options: [Available, Reserved, Sold]
+        default: Available
+      - name: photos
+        label: Photos
+        label_singular: Photo
+        widget: list
+        summary: "{{fields.image}}"
+        fields:
+          - { name: image, label: Photo, widget: image }
+      - { name: description, label: Description, widget: markdown }
+      - { name: date, label: Date added, widget: date, format: YYYY-MM-DD, required: true }
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    description: "Any extra page you want on the site. It is linked in the footer."
+    folder: "content/pages"
+    create: true
+    delete: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: Page title, widget: string, required: true }
+      - { name: eyebrow, label: Small line above the title, widget: string, required: false, hint: "e.g. Who we are" }
+      - { name: intro, label: Intro sentence, widget: text, required: false }
+      - { name: body, label: Page text, widget: markdown }
+      - { name: published, label: Show on the site, widget: boolean, default: true }

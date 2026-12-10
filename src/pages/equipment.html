@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment Inventory | Groundline Machinery</title>
+<meta name="description" content="Used dump trucks, bulldozers, graders, wheel loaders and excavators, mostly CAT and Komatsu, sourced to order from the US and Europe.">
+<style>
+  :root{
+    --charcoal:#1A1D20;
+    --amber:#F2A81D;
+    --grey:#7A7F83;
+    --line:#E3E5E7;
+    --white:#FFFFFF;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--charcoal);
+    background:var(--white);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  header{
+    position:sticky;top:0;z-index:20;
+    background:var(--white);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:28px;min-height:78px;}
+  .logo{display:inline-flex;flex-direction:column;gap:5px;text-decoration:none;padding:8px 0;}
+  .logo .word{
+    font-size:26px;font-weight:800;letter-spacing:.02em;
+    color:var(--charcoal);line-height:1;
+  }
+  .logo .bars{display:flex;flex-direction:column;gap:3px;}
+  .logo .bars span{display:block;height:4px;background:var(--amber);}
+  .logo .bars span:first-child{width:100%;}
+  .logo .bars span:last-child{width:62%;align-self:flex-end;}
+  nav{margin-left:auto;display:flex;align-items:center;gap:26px;}
+  nav a{
+    text-decoration:none;font-size:15px;color:var(--charcoal);
+    padding:6px 0;border-bottom:2px solid transparent;
+  }
+  nav a:hover{border-bottom-color:var(--amber);}
+  .btn{
+    display:inline-block;text-decoration:none;text-align:center;
+    background:var(--charcoal);color:var(--white);
+    padding:14px 26px;font-size:14px;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;border:0;cursor:pointer;
+  }
+  .btn:hover{background:#000;}
+  .btn-amber{background:var(--amber);color:var(--charcoal);}
+  .btn-amber:hover{background:#e09a12;}
+  .cta{margin-top:28px;}
+  .hero{background:var(--charcoal);color:var(--white);padding:96px 0 88px;}
+  .hero h1{
+    font-size:clamp(38px,6vw,72px);line-height:1.02;margin:0 0 22px;
+    letter-spacing:-.01em;font-weight:800;
+  }
+  .hero p{font-size:clamp(17px,2vw,21px);color:#D7D9DB;margin:0 0 34px;max-width:640px;}
+  .rule{width:64px;height:4px;background:var(--amber);margin:0 0 26px;}
+  section{padding:78px 0;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--amber);font-weight:700;margin:0 0 10px;
+  }
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 18px;font-weight:800;letter-spacing:-.01em;}
+  .lead{font-size:18px;color:#4A4F53;max-width:720px;margin:0;}
+  .alt{background:#F6F7F8;}
+  .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:34px;}
+  .card{border:1px solid var(--line);background:var(--white);padding:28px 26px;display:flex;flex-direction:column;}
+  .card h3{font-size:20px;margin:0 0 10px;font-weight:800;}
+  .card p{margin:0;color:#4A4F53;font-size:15.5px;}
+  .card .num{font-size:13px;font-weight:800;color:var(--amber);letter-spacing:.14em;margin-bottom:14px;}
+  .steps{display:grid;gap:0;margin-top:34px;border-top:1px solid var(--line);}
+  .step{display:grid;grid-template-columns:88px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);}
+  .step .n{font-size:44px;font-weight:800;color:var(--amber);line-height:1;}
+  .step h3{margin:0 0 6px;font-size:19px;font-weight:800;}
+  .step p{margin:0;color:#4A4F53;}
+  .closing{background:var(--charcoal);color:var(--white);text-align:center;padding:78px 0;}
+  .closing h2{color:var(--white);}
+  .closing p{color:#D7D9DB;max-width:640px;margin:0 auto 32px;font-size:17px;}
+  footer{background:#F6F7F8;padding:52px 0 40px;border-top:1px solid var(--line);}
+  .foot{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-start;}
+  .foot .meta{font-size:14px;color:#4A4F53;line-height:1.8;}
+  .foot .meta strong{color:var(--charcoal);}
+  .foot nav{margin:0;gap:22px;flex-wrap:wrap;}
+  .copyright{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--grey);}
+  @media (max-width:860px){
+    .bar{flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:0;min-height:0;}
+    header nav{order:3;display:flex;width:100%;margin:0;gap:20px;flex-wrap:wrap;padding:14px 0 12px;border-top:1px solid var(--line);}
+    header nav a{font-size:13px;}
+    header .bar > .btn{display:none;}
+    .hero{padding:70px 0 60px;}
+    .step{grid-template-columns:56px 1fr;gap:16px;}
+    .step .n{font-size:32px;}
+  }
+
+  .pagehead{background:var(--charcoal);color:var(--white);padding:70px 0 62px;}
+  .pagehead h1{font-size:clamp(32px,4.6vw,54px);line-height:1.05;margin:0 0 18px;font-weight:800;letter-spacing:-.01em;}
+  .pagehead .lead{color:#D7D9DB;font-size:clamp(16px,1.8vw,19px);max-width:680px;}
+  .pagehead .eyebrow{color:var(--amber);}
+  .cardlink{display:inline-block;margin-top:auto;padding-top:18px;align-self:flex-start;font-weight:700;font-size:14px;letter-spacing:.02em;
+    color:var(--charcoal);text-decoration:none;border-bottom:2px solid var(--amber);}
+  .cardlink:hover{color:#000;}
+  .plainlist{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0;}
+  .plainlist li{padding:16px 0;border-bottom:1px solid var(--line);font-size:17px;}
+  .plainlist li:first-child{border-top:1px solid var(--line);}
+  .addr{font-size:16px;color:#4A4F53;line-height:1.9;margin:26px 0 0;}
+  .addr strong{color:var(--charcoal);}
+
+  /* listings and detail pages */
+  .listing-grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:34px;}
+  .listing{border:1px solid var(--line);background:var(--white);display:flex;flex-direction:column;text-decoration:none;transition:border-color .15s ease;}
+  .listing:hover{border-color:var(--charcoal);}
+  .listing .shot{position:relative;aspect-ratio:4/3;background:#EDEFF0;overflow:hidden;}
+  .listing .shot img{width:100%;height:100%;object-fit:cover;display:block;}
+  .listing .shot .noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--grey);font-size:11px;letter-spacing:.16em;text-transform:uppercase;}
+  .listing .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:7px;flex:1;}
+  .listing h3{font-size:19px;margin:0;font-weight:800;line-height:1.25;}
+  .listing .meta{font-size:14px;color:#4A4F53;}
+  .listing .price{margin-top:auto;padding-top:16px;font-size:17px;font-weight:800;color:var(--charcoal);}
+  .listing .price span{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:5px;}
+  .chip{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;background:var(--charcoal);color:#fff;}
+  .chip.reserved{background:var(--amber);color:var(--charcoal);}
+  .listing .chip{position:absolute;top:12px;left:12px;}
+  .detail{display:grid;gap:38px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;}
+  .detail .shots{display:grid;gap:10px;}
+  .detail .shots .main img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--line);}
+  .detail .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .detail .thumbs img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border:1px solid var(--line);}
+  .detail h1{font-size:clamp(27px,3.4vw,40px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.01em;}
+  .detail .pricebig{font-size:25px;font-weight:800;margin:8px 0 0;}
+  .specs{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line);}
+  .specs li{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;}
+  .specs li b{font-weight:700;}
+  .specs li span{color:#4A4F53;text-align:right;}
+  .desc{margin-top:26px;color:#3C4145;font-size:16.5px;line-height:1.7;}
+  .desc p{margin:0 0 14px;}
+  .prose{max-width:760px;font-size:17px;color:#3C4145;line-height:1.75;}
+  .prose p{margin:0 0 16px;}
+  .prose h2{font-size:25px;margin:30px 0 12px;color:var(--charcoal);}
+  .prose h3{font-size:20px;margin:24px 0 10px;color:var(--charcoal);}
+  .prose ul,.prose ol{margin:0 0 18px;padding-left:22px;}
+  .prose li{margin:0 0 8px;}
+  .prose a{text-decoration:none;border-bottom:2px solid var(--amber);}
+  @media (max-width:860px){
+    .detail{grid-template-columns:1fr;gap:26px;}
+    .detail .thumbs{grid-template-columns:repeat(3,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Groundline Machinery">
+      <span class="word">GROUNDLINE</span>
+      <span class="bars"><span></span><span></span></span>
+    </a>
+    <nav>
+      <a href="equipment.html">Equipment Inventory</a>
+      <a href="attachments.html">Attachments</a>
+      <a href="sell.html">Sell Equipment</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <a class="btn" href="contact.html">Contact Us</a>
+  </div>
+</header>
+
+<main>
+  <div class="pagehead">
+    <div class="wrap">
+      <p class="eyebrow">Equipment Inventory</p>
+      <h1>Used machines, ready to inspect</h1>
+      <p class="lead">Dump trucks, bulldozers, graders, wheel loaders and excavators, mostly CAT and Komatsu, sourced to order from the US and Europe.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">What we source</p>
+      <h2>Machines we look for</h2>
+      <p class="lead">Tell us the type, model, year range and condition, and we go looking in the US and Europe.</p>
+      <ul class="plainlist">
+        <li>Dump trucks</li>
+        <li>Bulldozers</li>
+        <li>Graders</li>
+        <li>Wheel loaders</li>
+        <li>Excavators</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Listings</p>
+      <h2>Machines available now</h2>
+      <p class="lead" data-empty>No machines are listed here yet. Tell us what you need and we source it to order.</p>
+      <!--LISTINGS-->
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="wrap">
+      <h2>Tell us what you are looking for</h2>
+      <p>Email us with the machine you need: type, model, year range, condition, and where it should go. We answer by email.</p>
+      <a class="btn btn-amber" href="mailto:sales@groundlinemachinery.com">sales@groundlinemachinery.com</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="index.html" aria-label="Groundline Machinery">
+        <span class="word">GROUNDLINE</span>
+        <span class="bars"><span></span><span></span></span>
+      </a>
+      <nav>
+        <a href="equipment.html">Equipment Inventory</a>
+        <a href="attachments.html">Attachments</a>
+        <a href="sell.html">Sell Equipment</a>
+        <a href="contact.html">Contact Us</a>
+              <!--PAGES-LINKS-->
+      </nav>
+      <div class="meta">
+        <strong>Groundline Machinery</strong><br>
+        418 Broadway, STE N, Albany, NY 12207<br>
+        <a href="mailto:sales@groundlinemachinery.com">sales@groundlinemachinery.com</a>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2026 Groundline Machinery. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>

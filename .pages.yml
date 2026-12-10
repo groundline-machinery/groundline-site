@@ -1,0 +1,88 @@
+# Pages CMS configuration (alternative editor, see ADMIN-GUIDE.md)
+media:
+  input: images
+  output: /images
+
+content:
+  - name: equipment
+    label: Equipment
+    type: collection
+    path: content/equipment
+    format: json
+    filename: '{primary}.json'
+    view:
+      primary: title
+      fields: [title, status, date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: category
+        label: Category
+        type: select
+        options: { values: [Dump Truck, Bulldozer, Grader, Wheel Loader, Excavator, Telehandler, Other] }
+      - { name: make, label: Make, type: string }
+      - { name: model, label: Model, type: string }
+      - { name: year, label: Year, type: number }
+      - { name: hours, label: Hours, type: number }
+      - name: condition
+        label: Condition
+        type: select
+        options: { values: [Excellent, Good, Fair, Needs work] }
+      - { name: price, label: Price, type: string, description: "e.g. $118,000 — or write Call for price" }
+      - { name: location, label: Location, type: string }
+      - name: status
+        label: Status
+        type: select
+        options: { values: [Available, Reserved, Sold] }
+        default: Available
+      - { name: photos, label: Photos, type: image, list: true, description: "First photo is the main one." }
+      - { name: description, label: Description, type: rich-text }
+      - { name: date, label: Date added, type: date, required: true }
+
+  - name: attachments
+    label: Attachments
+    type: collection
+    path: content/attachments
+    format: json
+    filename: '{primary}.json'
+    view:
+      primary: title
+      fields: [title, status, date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: type
+        label: Type
+        type: select
+        options: { values: [Bucket, Thumb, Hammer, Blade, Other] }
+      - { name: fits, label: Fits which machine, type: string }
+      - name: condition
+        label: Condition
+        type: select
+        options: { values: [Excellent, Good, Fair, Needs work] }
+      - { name: price, label: Price, type: string }
+      - { name: location, label: Location, type: string }
+      - name: status
+        label: Status
+        type: select
+        options: { values: [Available, Reserved, Sold] }
+        default: Available
+      - { name: photos, label: Photos, type: image, list: true }
+      - { name: description, label: Description, type: rich-text }
+      - { name: date, label: Date added, type: date, required: true }
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: content/pages
+    format: json
+    filename: '{primary}.json'
+    view:
+      primary: title
+      fields: [title, published]
+    fields:
+      - { name: title, label: Page title, type: string, required: true }
+      - { name: eyebrow, label: Small line above the title, type: string }
+      - { name: intro, label: Intro sentence, type: text }
+      - { name: body, label: Page text, type: rich-text }
+      - { name: published, label: Show on the site, type: boolean, default: true }
